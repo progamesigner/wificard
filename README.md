@@ -63,4 +63,6 @@ Special thanks to [wifi-card](https://github.com/bndw/wifi-card) for the idea in
 
 # License
 
-The [MIT License](LICENSE) applies only to this project's original code. Third-party software, data and assets remain subject to their own licenses.
+This project’s [original source code](https://github.com/progamesigner/wificard) is licensed under the [Mozilla Public License 2.0 (MPL-2.0)](LICENSE). Third-party software, fonts, game content, data and other assets remain subject to their own terms.
+
+The [MIT license](LICENSE-MIT) remains in effect for [code previously distributed under it](https://github.com/progamesigner/wificard/tree/ad133f62193ec7a0b04772491a38a0556c8f5130).
