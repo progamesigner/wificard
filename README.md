@@ -60,3 +60,7 @@ Messages live in `src/lib/i18n/messages/`. `en.ts` is the source dictionary; eve
 # Contributions
 
 Special thanks to [wifi-card](https://github.com/bndw/wifi-card) for the idea inspiration.
+
+# License
+
+The [MIT License](LICENSE) applies only to this project's original code. Third-party software, data and assets remain subject to their own licenses.
