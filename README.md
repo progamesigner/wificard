@@ -34,7 +34,9 @@ npm run build:worker
 cd worker && npx cf dev
 ```
 
-GitHub Actions deploys the app with `.github/workflows/deploy.yaml`. Every push runs the checks, the lint, the unit and end-to-end tests, and the build. A push to `main` deploys to production on `wificard.0x148.com`. A push to any other branch uploads a preview version on `workers.dev` under an alias named after the branch, and the run summary shows its URL. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The app needs no runtime variables or secrets.
+GitHub Actions runs Svelte and TypeScript checks, lint, unit tests, Chromium end-to-end tests and the build on pull requests, merge groups and branch pushes through `.github/workflows/checks.yaml`. Branch pushes run `.github/workflows/deploy.yaml`, which waits for those checks before deploying a preview. All branches, including `main`, build in `worker/` with `--mode preview` and upload a preview version on `workers.dev` under a branch alias. The run summary shows the preview URL. Dependabot pushes only build and test. Cloudflare credentials (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`) are available only to the deployment step. The app needs no runtime variables or secrets.
+
+Push a `v*` tag that exactly matches the version in `package.json` (for example, `v1.2.3` for `1.2.3`). `.github/workflows/release.yaml` requires a successful `main` push run of `deploy.yaml` for that same commit, checks that the remote tag still points to it, then publishes a GitHub Release without repeating the checks. A SemVer prerelease such as `v1.2.3-rc.1` is marked as a prerelease and stops there. Only a stable release calls the production job in `deploy.yaml`, which builds with `cf build --mode production` and deploys to `wificard.0x148.com`. If deployment fails, rerun the release workflow for the same tag. It reuses the published release and verifies the tag again before deploying.
 
 ## Testing
 
