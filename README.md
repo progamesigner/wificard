@@ -33,7 +33,9 @@ The app runs on Cloudflare Workers, built by `@sveltejs/adapter-cloudflare`. The
 npm run build && npx wrangler dev   # serve the built Worker locally (http://localhost:8787)
 ```
 
-GitHub Actions deploys the app with `.github/workflows/deploy.yaml`. Every push runs the checks, the lint, the unit and end-to-end tests, and the build. A push to `main` deploys to production on `wificard.0x148.com`. A push to any other branch uploads a preview version on `workers.dev` under an alias named after the branch, and the run summary shows its URL. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The app needs no runtime variables or secrets.
+GitHub Actions deploys the app with `.github/workflows/deploy.yaml`. Each branch push or `v*` tag runs the checks, the lint, the unit and end-to-end tests, and the build. Every branch, including `main`, uploads a preview version on `workers.dev` under an alias named after the branch, and the run summary shows its URL. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The app needs no runtime variables or secrets.
+
+Push a `v*` tag that matches the version in `package.json` (for example, `v1.2.3` for `1.2.3`). After the checks pass, GitHub Actions publishes a GitHub Release. A SemVer prerelease such as `v1.2.3-rc.1` is marked as a prerelease and stops there. Only a stable release deploys to `wificard.0x148.com`. If deployment fails, rerun the workflow for the same tag. It reuses the published release and checks that the tag still points to the tested commit.
 
 ## Testing
 
