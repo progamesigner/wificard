@@ -15,4 +15,5 @@ yarn.lock
 # Test output
 /test-results
 /playwright-report
-/.wrangler
+.wrangler/
+/worker/.cloudflare

@@ -13,5 +13,6 @@ vite.config.ts.timestamp-*
 /test-results
 /playwright-report
 
-# Wrangler
-/.wrangler
+# Cloudflare
+.wrangler/
+.cloudflare/

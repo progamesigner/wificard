@@ -11,6 +11,8 @@ export default ts.config(
       '**/.DS_Store',
       'node_modules/**',
       'build/**',
+      'worker/.cloudflare/**',
+      '**/.wrangler/**',
       '.svelte-kit/**',
       'package/**',
       '.env',
