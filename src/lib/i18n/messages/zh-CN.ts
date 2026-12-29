@@ -10,6 +10,11 @@ const zhCN = {
   'app.noScriptSource': '欢迎查看源代码。',
   'app.credit': ({ author }: { author: string }): string => `由 ${author} 制作`,
 
+  'app.licenses': '许可说明',
+
+  'licenses.loading': '正在加载…',
+  'licenses.error': '无法加载许可内容，请检查网络连接后重试。',
+
   'actions.print': '打印',
 
   'language.label': '语言',

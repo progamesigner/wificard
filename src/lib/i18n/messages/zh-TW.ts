@@ -10,6 +10,11 @@ const zhTW = {
   'app.noScriptSource': '歡迎查看原始碼。',
   'app.credit': ({ author }: { author: string }): string => `由 ${author} 製作`,
 
+  'app.licenses': '授權說明',
+
+  'licenses.loading': '載入中…',
+  'licenses.error': '無法載入授權內容，請確認網路連線後再試。',
+
   'actions.print': '列印',
 
   'language.label': '語言',

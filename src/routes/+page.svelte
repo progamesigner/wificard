@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte'
 
+  import LicensePanel from '$lib/components/LicensePanel.svelte'
   import { default as LanguageSelect } from '$lib/components/LanguageSelect.svelte'
   import { getI18n } from '$lib/i18n/context'
   import type { Translator } from '$lib/i18n/translate'
@@ -155,6 +156,7 @@
 
 <footer class="mt-auto print:hidden">
   <div class="container mx-auto max-w-xl px-4 py-8 text-center">
+    <LicensePanel />
     <p>
       <a class="text-blue-600" href="https://progamesigner.com"
         >{$t('app.credit', { author: 'progamesigner' })}</a

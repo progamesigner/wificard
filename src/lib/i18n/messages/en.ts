@@ -14,6 +14,11 @@ const en = {
   'app.noScriptSource': 'Feel free to view the source code.',
   'app.credit': ({ author }: { author: string }): string => `Made by ${author}`,
 
+  'app.licenses': 'Licenses',
+
+  'licenses.loading': 'Loading…',
+  'licenses.error': 'Could not load the licenses. Check your connection and try again.',
+
   'actions.print': 'Print',
 
   'language.label': 'Language',
